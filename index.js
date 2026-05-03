@@ -12,11 +12,13 @@ for (var i = 0; i < numberButton; i++) {
     //se crea una varible en donde se alamcena el valor de button
     var buttonInnerHTML = this.innerHTML;
     takeSound(buttonInnerHTML);
+    buttonAnimation(buttonInnerHTML);
   });
 }
 //*********DETECCION DE TECLADO**** */
  document.addEventListener("keypress", function(event){
-    takeSound(event.key)
+    takeSound(event.key);
+    buttonAnimation(event.key);
  });
 
 function takeSound(key) {
@@ -53,3 +55,11 @@ function takeSound(key) {
             console.log(buttonInnerHTML);
         }
   }
+function buttonAnimation(currentKey){
+   var activeButton = document.querySelector( "." + currentKey)
+   activeButton.classList.add("pressed");
+
+   setTimeout(function(){
+    activeButton.classList.remove("pressed")
+   }, 100);
+}
